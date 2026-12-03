@@ -115,12 +115,16 @@
 <section class="cta" id="business">
   <h2>Own a business in Pretoria?</h2>
   <p>Get your restaurant, activity or experience in front of people looking for their next date.</p>
-  <button class="btn" onclick="businessInterest()">Get featured</button>
+  <p>Interested in being featured? Send us an email and tell us about your business.</p>
+  <a class="btn" href="mailto:datespotpretoria@gmail.com?subject=DateSpot%20Pretoria%20-%20Featured%20Listing%20Enquiry&body=Hello%20DateSpot%20Pretoria%2C%0A%0AI%27m%20interested%20in%20a%20featured%20listing.%0A%0ABusiness%20name%3A%0ALocation%3A%0AWebsite%20or%20social%20media%20link%3A%0AContact%20person%3A%0A%0AThank%20you.">Get featured</a>
 </section>
 
 <footer>
   <div><strong>DateSpot Pretoria</strong><br>Find your next great date.</div>
-  <div>© 2026 DateSpot Pretoria · Built in Pretoria</div>
+  <div>
+    <a href="mailto:datespotpretoria@gmail.com">datespotpretoria@gmail.com</a><br>
+    © 2026 DateSpot Pretoria · Built in Pretoria
+  </div>
 </footer>
 
 <script>
@@ -135,9 +139,6 @@ function searchSite(){
   const msg=document.getElementById('searchMessage');
   msg.style.display='block';
   msg.textContent=q ? `Searching DateSpot for “${q}”… (real search is coming in the next version).` : 'Type what kind of date you are looking for.';
-}
-function businessInterest(){
-  alert('Thanks! In the next version, this button will open a business listing form and payment options.');
 }
 </script>
 </body>
