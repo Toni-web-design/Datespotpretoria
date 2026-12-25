@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DateSpot Pretoria — Find Your Next Great Date</title>
+  <meta name="description" content="Discover affordable date spots, restaurants, picnics, activities, and weekend stayovers in Pretoria." />
+  <meta property="og:title" content="DateSpot Pretoria — Find Your Next Great Date" />
+  <meta property="og:description" content="Affordable date ideas, restaurants, picnics, activities &amp; stayovers in Pretoria." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://toni-web-design.github.io/Datespotpretoria/" />
+  <style>
+    :root {
+      --bg: #0f0d13;
+      --card: #1a1622;
+      --card-hover: #231d2e;
+      --border: #2e263d;
+      --text: #f7f4fb;
+      --muted: #b7aec9;
+      --accent: #ff4d79;
+      --accent-2: #ff85a2;
+      --gold: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 980px; margin: 0 auto; padding: 18px 16px 48px; }
+
+    header {
+      text-align: center;
+      padding: 28px 14px 24px;
+      background: radial-gradient(circle at top, rgba(255,77,121,0.22), transparent 65%);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      background: rgba(255,77,121,0.12);
+      border: 1px solid rgba(255,77,121,0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(28px, 6vw, 42px); line-height: 1.15; margin-bottom: 10px; }
+    .subtitle { color: var(--muted); font-size: 16px; max-width: 560px; margin: 0 auto 20px; }
+
+    .search-wrap { max-width: 540px; margin: 0 auto 16px; }
+    .search-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 28px 0 14px;
+      gap: 10px;
+    }
+    .section-head h2 { font-size: 20px; }
+    .count-badge { color: var(--muted); font-size: 13px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .card:hover, .card:active {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,77,121,0.14);
+      color: var(--accent-2);
+    }
+    .area { font-size: 12px; color: var(--muted); }
+    .card h3 { font-size: 18px; margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    .card-link {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 28px 16px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+    }
+
+    .business-box {
+      margin-top: 38px;
+      background: linear-gradient(145deg, #1d1629, #15111d);
+      border: 1px solid rgba(255,77,121,0.35);
+      border-radius: 20px;
+      padding: 22px 18px;
+    }
+    .business-box h2 { font-size: 22px; margin-bottom: 6px; }
+    .business-box > p { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .tier {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .tier.popular { border-color: var(--gold); }
+    .tier-name { font-size: 14px; font-weight: 700; color: var(--accent-2); }
+    .tier.popular .tier-name { color: var(--gold); }
+    .tier-price { font-size: 22px; font-weight: 800; margin: 4px 0 6px; }
+    .tier-desc { font-size: 13px; color: var(--muted); }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      text-align: center;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--card); border: 1px solid var(--border); color: var(--text); }
+
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+    footer a { color: var(--accent-2); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">DateSpot Pretoria</div>
+    <h1>Find your next great date in Pretoria</h1>
+    <p class="subtitle">Curated restaurants, picnics, activities, deals &amp; stayovers for couples across Pretoria and Centurion.</p>
+    <div class="search-wrap">
+      <input id="searchInput" class="search-input" type="search" placeholder="Search spots, areas (Hazelwood, Menlyn, Irene)..." aria-label="Search date spots" />
+    </div>
+    <div class="filters" role="group" aria-label="Filter by category">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="restaurants">Restaurants</button>
+      <button class="filter-btn" data-filter="activities">Activities</button>
+      <button class="filter-btn" data-filter="stayovers">Stayovers</button>
+      <button class="filter-btn" data-filter="deals">Deals</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-head">
+      <h2>Pretoria Date Spots</h2>
+      <span id="spotCount" class="count-badge">11 spots</span>
+    </div>
+
+    <div id="spotsGrid" class="grid">
+      <a class="card" href="https://mezetaki.co.za/" target="_blank" rel="noopener noreferrer" data-category="deals restaurants" data-search="mezetaki hazelwood date night thursdays wine platter dinner deal">
+        <div>
+          <div class="card-top">
+            <span class="tag">Deal &amp; Dinner</span>
+            <span class="area">Hazelwood</span>
+          </div>
+          <h3>Mezetaki Hazelwood</h3>
+          <p>Mediterranean restaurant famous for Date Night Thursdays (R290 platter for two &amp; wine). Tap to check details and book.</p>
+        </div>
+        <span class="card-link">Visit official website &rarr;</span>
+      </a>
+
+      <a class="card" href="https://23onhazelwood.co.za/" target="_blank" rel="noopener noreferrer" data-category="restaurants" data-search="23 on hazelwood brunch coffee cocktails dinner cafe">
+        <div>
+          <div class="card-top">
+            <span class="tag">Restaurant</span>
+            <span class="area">Hazelwood</span>
+          </div>
+          <h3>23 on Hazelwood</h3>
+          <p>Trendy breakfast, lunch, bakery treats &amp; full-service bar—great for a relaxed coffee or lunch date.</p>
+        </div>
+        <span class="card-link">Visit official website &rarr;</span>
+      </a>
+
+      <a class="card" href="https://laparada.co.za/" target="_blank" rel="noopener noreferrer" data-category="restaurants" data-search="la parada menlyn maine tapas cocktails dinner waterkloof glen">
+        <div>
+          <div class="card-top">
+            <span class="tag">Restaurant</span>
+            <span class="area">Menlyn Maine</span>
+          </div>
+          <h3>La Parada Menlyn Maine</h3>
+          <p>Lively tapas, drinks, and evening vibes in Menlyn Maine for a dressed-up dinner date.</p>
+        </div>
+        <span class="card-link">Visit official website &rarr;</span>
+      </a>
+
+      <a class="card" href="https://www.fireroom.co.za/" target="_blank" rel="noopener noreferrer" data-category="restaurants" data-search="fireroom hazelwood village walk castle gate sushi fire steak dinner date">
+        <div>
+          <div class="card-top">
+            <span class="tag">Restaurant</span>
+            <span class="area">Hazelwood</span>
+          </div>
+          <h3>Fireroom Hazelwood</h3>
+          <p>Flaming sushi, tomahawk steaks, and theatrical table-side dining at Village Walk for an unforgettable date night.</p>
+        </div>
+        <span class="card-link">Visit official website &rarr;</span>
+      </a>
+
+      <a class="card" href="https://kreamrestaurant.co.za/" target="_blank" rel="noopener noreferrer" data-category="restaurants" data-search="kream brooklyn fine dining sushi cocktails romantic special occasion">
+        <div>
+          <div class="card-top">
+            <span class="tag">Fine Dining</span>
+            <span class="area">Brooklyn</span>
+          </div>
+          <h3>Kream Brooklyn</h3>
+          <p>Upscale romantic dining, cocktails, and sushi—ideal for anniversaries and dressed-up date nights.</p>
+        </div>
+        <span class="card-link">Visit official website &rarr;</span>
+      </a>
+
+      <a class="card" href="https://www.sanbi.org/gardens/pretoria/" target="_blank" rel="noopener noreferrer" data-category="activities deals" data-search="pretoria national botanical garden brummeria picnic nature walk affordable">
+        <div>
+          <div class="card-top">
+            <span class="tag">Activity &amp; Picnic</span>
+            <span class="area">Brummeria</span>
+          </div>
+          <h3>Pretoria National Botanical Garden</h3>
+          <p>Budget-friendly garden walks, waterfall views, lawns for picnics, and an on-site tea garden.</p>
+        </div>
+        <span class="card-link">Visit official website &rarr;</span>
+      </a>
+
+      <a class="card" href="https://irenefarm.co.za/" target="_blank" rel="noopener noreferrer" data-category="activities restaurants" data-search="irene farm dairy centurion breakfast lunch walk outdoor">
+        <div>
+          <div class="card-top">
+            <span class="tag">Activity &amp; Dining</span>
+            <span class="area">Irene</span>
+          </div>
+          <h3>Irene Farm</h3>
+          <p>Scenic working farm with walking paths, farm shop treats, and relaxed outdoor dining.</p>
+        </div>
+        <span class="card-link">Visit official website &rarr;</span>
+      </a>
+
+      <a class="card" href="https://wolwespruit.co.za/" target="_blank" rel="noopener noreferrer" data-category="activities deals" data-search="wolwespruit erasmuskloof trail hike walk cycle affordable outdoor">
+        <div>
+          <div class="card-top">
+            <span class="tag">Outdoor Activity</span>
+            <span class="area">Erasmuskloof</span>
+          </div>
+          <h3>Wolwespruit Trail Park</h3>
+          <p>Affordable day-pass trail walks, cycling, and food &amp; coffee spots right in Pretoria East.</p>
+        </div>
+        <span class="card-link">Visit official website &rarr;</span>
+      </a>
+
+      <a class="card" href="https://www.bounceinc.co.za/" target="_blank" rel="noopener noreferrer" data-category="activities" data-search="bounce menlyn maine trampoline fun active indoor date">
+        <div>
+          <div class="card-top">
+            <span class="tag">Fun Activity</span>
+            <span class="area">Menlyn Maine</span>
+          </div>
+          <h3>BOUNCE Menlyn Maine</h3>
+          <p>High-energy indoor trampoline and adventure park for a playful, active date.</p>
+        </div>
+        <span class="card-link">Visit official website &rarr;</span>
+      </a>
+
+      <a class="card" href="https://www.kievitskroon.co.za/" target="_blank" rel="noopener noreferrer" data-category="stayovers deals" data-search="kievits kroon wine estate spa picnic stayover getaway pretoria">
+        <div>
+          <div class="card-top">
+            <span class="tag">Stayover &amp; Spa</span>
+            <span class="area">Kameeldrift</span>
+          </div>
+          <h3>Kievits Kroon Wine Estate</h3>
+          <p>Romantic country estate with overnight stay packages, picnics on the lawns, and spa treatments.</p>
+        </div>
+        <span class="card-link">Visit official website &rarr;</span>
+      </a>
+
+      <a class="card" href="https://irenecountryhotel.co.za/" target="_blank" rel="noopener noreferrer" data-category="stayovers" data-search="irene country hotel stayover spa lakeside picnic">
+        <div>
+          <div class="card-top">
+            <span class="tag">Stayover</span>
+            <span class="area">Irene</span>
+          </div>
+          <h3>Irene Country Hotel</h3>
+          <p>Peaceful lakeside getaway offering overnight stays, spa days, and romantic picnics.</p>
+        </div>
+        <span class="card-link">Visit official website &rarr;</span>
+      </a>
+    </div>
+
+    <div id="emptyState" class="empty">
+      No spots matched your search. Try another word or tap <strong>All</strong> above.
+    </div>
+
+    <section id="get-featured" class="business-box">
+      <h2>Own a business in Pretoria?</h2>
+      <p>Put your restaurant, guesthouse, picnic setup, or activity in front of Pretoria couples looking for their next date.</p>
+
+      <div class="tiers">
+        <div class="tier">
+          <div class="tier-name">Basic Listing</div>
+          <div class="tier-price">Free</div>
+          <div class="tier-desc">Standard spot in our Pretoria directory with a direct link to your website or booking page.</div>
+        </div>
+        <div class="tier popular">
+          <div class="tier-name">Launch Featured Spot</div>
+          <div class="tier-price">R50 <span style="font-size:13px;font-weight:500;color:var(--muted);">/ 30 days</span></div>
+          <div class="tier-desc">Top homepage placement marked as Featured + highlighted deal text to drive clicks.</div>
+        </div>
+        <div class="tier">
+          <div class="tier-name">Monthly Partner</div>
+          <div class="tier-price">R99 <span style="font-size:13px;font-weight:500;color:var(--muted);">/ month</span></div>
+          <div class="tier-desc">Ongoing top placement, special offer updates, and social bio shoutouts.</div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:datespotpretoria@gmail.com?subject=Get%20Featured%20on%20DateSpot%20Pretoria&body=Hi%20DateSpot%20Pretoria%2C%0A%0AI%20would%20like%20to%20list%20my%20business%3A%0A-%20Business%20Name%3A%20%0A-%20Area%20in%20Pretoria%3A%20%0A-%20Category%20(Restaurant%20%2F%20Activity%20%2F%20Stayover%20%2F%20Deal)%3A%20%0A-%20Package%20(Free%20%2F%20R50%20Launch%20%2F%20R99%20Monthly)%3A%20%0A-%20Website%20or%20Booking%20Link%3A%20">Get Featured (Email Us)</a>
+        <a class="btn btn-secondary" href="mailto:datespotpretoria@gmail.com?subject=Submit%20a%20Free%20Listing%20-%20DateSpot%20Pretoria">Submit Free Spot</a>
+      </div>
+    </section>
+
+    <footer>
+      <p>DateSpot Pretoria &bull; Business &amp; featured enquiries: <a href="mailto:datespotpretoria@gmail.com">datespotpretoria@gmail.com</a></p>
+    </footer>
+  </main>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = Array.from(document.querySelectorAll('#spotsGrid .card'));
+    const spotCount = document.getElementById('spotCount');
+    const emptyState = document.getElementById('emptyState');
+
+    let activeFilter = 'all';
+
+    function updateSpots() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const categories = card.dataset.category || '';
+        const text = (card.textContent + ' ' + (card.dataset.search || '')).toLowerCase();
+        const matchesFilter = activeFilter === 'all' || categories.includes(activeFilter);
+        const matchesSearch = !query || text.includes(query);
+
+        if (matchesFilter && matchesSearch) {
+          card.style.display = 'flex';
+          visible++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      spotCount.textContent = visible + (visible === 1 ? ' spot' : ' spots');
+      emptyState.style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        updateSpots();
+      });
+    });
+
+    searchInput.addEventListener('input', updateSpots);
+  </script>
+</body>
+</html>
